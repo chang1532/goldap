@@ -319,21 +319,6 @@ type Control struct {
 	controlValue *OCTETSTRING
 }
 
-// SetControlType sets the controlType field
-func (c *Control) SetControlType(controlType LDAPOID) {
-	c.controlType = controlType
-}
-
-// SetCriticality sets the criticality field
-func (c *Control) SetCriticality(criticality BOOLEAN) {
-	c.criticality = criticality
-}
-
-// SetControlValue sets the controlValue field
-func (c *Control) SetControlValue(controlValue *OCTETSTRING) {
-	c.controlValue = controlValue
-}
-
 //
 //
 //

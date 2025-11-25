@@ -23,6 +23,30 @@ func (control *Control) ControlValue() *OCTETSTRING {
 	return control.controlValue
 }
 
+// NewControl creates a new Control with the given parameters
+func NewControl(controlType LDAPOID, criticality BOOLEAN, controlValue *OCTETSTRING) Control {
+	return Control{
+		controlType:  controlType,
+		criticality:  criticality,
+		controlValue: controlValue,
+	}
+}
+
+// SetControlType sets the controlType field
+func (control *Control) SetControlType(controlType LDAPOID) {
+	control.controlType = controlType
+}
+
+// SetCriticality sets the criticality field
+func (control *Control) SetCriticality(criticality BOOLEAN) {
+	control.criticality = criticality
+}
+
+// SetControlValue sets the controlValue field
+func (control *Control) SetControlValue(controlValue *OCTETSTRING) {
+	control.controlValue = controlValue
+}
+
 func readControl(bytes *Bytes) (control Control, err error) {
 	err = bytes.ReadSubBytes(classUniversal, tagSequence, control.readComponents)
 	if err != nil {
